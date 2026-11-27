@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/api/login"
+method: POST
+headers:
+  app_key: "{{app-key}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"username\": \"3226600001\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "   const data = pm.response.json();\r
+
+      \   if (data.token) pm.environment.set(\"token\", data.token); "
+    language: text/javascript
+order: 1791446328515
